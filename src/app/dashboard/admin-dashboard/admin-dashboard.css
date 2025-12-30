@@ -1,12 +1,29 @@
+/* FULL PAGE LAYOUT FIX */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .admin-layout {
-    display: flex;
-    min-height: calc(100vh - 120px); /* header + footer space */
-    background-color: #f8f9fa;
-  }
-  
-  .admin-content {
-    flex: 1;
-    padding: 24px;
-    margin-left: 240px; /* SAME as sidebar width */
-  }
-  
+  display: flex;
+  flex: 1;
+  background-color: #f8f9fa;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 24px;
+  margin-left: 240px; /* sidebar width */
+}
+
+/* CARD EFFECT */
+.clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickable:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}

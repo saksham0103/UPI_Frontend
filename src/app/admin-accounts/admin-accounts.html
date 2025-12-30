@@ -1,0 +1,104 @@
+<app-header (logout)="logout()"></app-header>
+
+<div class="admin-layout">
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="admin-content">
+
+    <h4 class="mb-3">
+      Accounts {{ status ? '(' + status + ')' : '' }}
+    </h4>
+
+    <input
+      class="form-control mb-3"
+      placeholder="Search by Account Number"
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()"
+    />
+
+    <div *ngIf="loading" class="text-muted">Loading accounts...</div>
+    <div *ngIf="error" class="text-danger">{{ error }}</div>
+
+    <table class="table table-hover" *ngIf="!loading && accounts.length">
+      <thead>
+        <tr>
+          <th>Account Number</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th width="220">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let acc of accounts">
+          <td>{{ acc.accountNumber }}</td>
+          <td>{{ acc.accountType }}</td>
+          <td>{{acc.Name}}</td>
+          <td>
+            <span class="badge"
+              [ngClass]="{
+                'bg-success': acc.status === 'ACTIVE',
+                'bg-warning': acc.status === 'FROZEN',
+                'bg-danger': acc.status === 'CLOSED'
+              }">
+              {{ acc.status }}
+            </span>
+          </td>
+
+          <td>
+            <button
+              *ngIf="acc.status === 'ACTIVE'"
+              class="btn btn-sm btn-warning me-1"
+              [disabled]="actionLoading"
+              (click)="freeze(acc.id)">
+              Freeze
+            </button>
+
+            <button
+              *ngIf="acc.status === 'FROZEN'"
+              class="btn btn-sm btn-success me-1"
+              [disabled]="actionLoading"
+              (click)="activate(acc.id)">
+              Activate
+            </button>
+
+            <button
+              *ngIf="acc.status !== 'CLOSED'"
+              class="btn btn-sm btn-danger"
+              [disabled]="actionLoading"
+              (click)="close(acc.id)">
+              Close
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- EMPTY STATE -->
+    <div *ngIf="!loading && !accounts.length" class="text-muted text-center">
+      No accounts found.
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="d-flex justify-content-between mt-3" *ngIf="totalPages > 1">
+      <button
+        class="btn btn-outline-secondary"
+        (click)="prevPage()"
+        [disabled]="page === 0">
+        Previous
+      </button>
+
+      <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+
+      <button
+        class="btn btn-outline-secondary"
+        (click)="nextPage()"
+        [disabled]="page + 1 >= totalPages">
+        Next
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,35 @@
+<app-header></app-header>
+
+<div class="admin-layout">
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="admin-content">
+    <h4>Update User</h4>
+
+    <div class="card p-3 mt-3">
+      <input class="form-control mb-2"
+             placeholder="Name"
+             [(ngModel)]="name">
+
+      <input class="form-control mb-2"
+             placeholder="Email"
+             [(ngModel)]="email">
+
+      <input class="form-control mb-2"
+             placeholder="Phone"
+             [(ngModel)]="phone">
+
+      <input class="form-control mb-2"
+             placeholder="New Password (optional)"
+             type="password"
+             [(ngModel)]="newPassword">
+
+      <button class="btn btn-warning"
+              (click)="updateUser()">
+        Update User
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

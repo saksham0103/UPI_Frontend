@@ -1,0 +1,49 @@
+/* Full page alignment */
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Center area */
+  .login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  }
+  
+  /* Card */
+  .login-card {
+    background: #fff;
+    width: 360px;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+  
+  /* Inputs */
+  .form-control {
+    height: 44px;
+    font-size: 14px;
+  }
+  
+  /* Button */
+  .btn-primary {
+    height: 44px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+
+  .link {
+    color: #0d6efd;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  
+  .link:hover {
+    text-decoration: underline;
+  }
+  

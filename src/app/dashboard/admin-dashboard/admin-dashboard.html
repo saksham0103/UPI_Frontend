@@ -4,39 +4,67 @@
   <app-admin-navbar></app-admin-navbar>
 
   <div class="admin-content">
+
     <h3 class="mb-4">Welcome Admin 👋</h3>
 
-    <div *ngIf="loading" class="text-muted">Loading dashboard...</div>
-    <div *ngIf="error" class="text-danger">{{ error }}</div>
+    <div *ngIf="loading" class="text-muted">
+      Loading dashboard...
+    </div>
+
+    <div *ngIf="error" class="text-danger">
+      {{ error }}
+    </div>
 
     <div class="row mt-3" *ngIf="!loading">
-      <div class="col-md-4">
-        <div class="card shadow-sm text-center">
-          <div class="card-body">
+
+      <!-- TOTAL USERS -->
+      <div class="col-md-3">
+        <div class="card clickable" (click)="goToUsers()">
+          <div class="card-body text-center">
             <h6>Total Users</h6>
             <p class="fs-3 fw-bold">{{ totalUsers }}</p>
           </div>
         </div>
       </div>
 
-      <div class="col-md-4">
-        <div class="card shadow-sm text-center">
-          <div class="card-body">
+      <!-- TOTAL ACCOUNTS -->
+      <div class="col-md-3">
+        <div class="card clickable" (click)="goToAccounts()">
+          <div class="card-body text-center">
             <h6>Total Accounts</h6>
             <p class="fs-3 fw-bold">{{ totalAccounts }}</p>
           </div>
         </div>
       </div>
 
-      <div class="col-md-4">
-        <div class="card shadow-sm text-center">
-          <div class="card-body">
+      <!-- FROZEN ACCOUNTS -->
+      <div class="col-md-3">
+        <div class="card clickable border-warning"
+             (click)="goToAccounts('FROZEN')">
+          <div class="card-body text-center">
             <h6>Frozen Accounts</h6>
-            <p class="fs-3 fw-bold text-danger">{{ frozenAccounts }}</p>
+            <p class="fs-3 fw-bold text-warning">
+              {{ frozenAccounts }}
+            </p>
           </div>
         </div>
       </div>
+
+      <!-- CLOSED ACCOUNTS -->
+      <div class="col-md-3">
+        <div class="card clickable border-danger"
+             (click)="goToAccounts('CLOSED')">
+          <div class="card-body text-center">
+            <h6>Closed Accounts</h6>
+            <p class="fs-3 fw-bold text-danger">
+              {{ closedAccounts }}
+            </p>
+          </div>
+        </div>
+      </div>
+
     </div>
+
   </div>
 </div>
 

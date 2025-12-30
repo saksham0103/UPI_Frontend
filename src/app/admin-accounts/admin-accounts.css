@@ -1,0 +1,16 @@
+.admin-layout {
+    display: flex;
+    min-height: calc(100vh - 120px);
+    background-color: #f8f9fa;
+  }
+  
+  .admin-content {
+    flex: 1;
+    padding: 24px;
+    margin-left: 240px;
+  }
+  
+  table th, table td {
+    vertical-align: middle;
+  }
+  

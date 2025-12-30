@@ -5,12 +5,18 @@ import { TokenService } from '../../services/token';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
+import { FooterComponent } from '../../layout/footer/footer';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, CommonModule, HttpClientModule],
-  templateUrl: './login.html'
+  imports: [
+    FormsModule,
+    CommonModule,
+    HttpClientModule,FooterComponent
+  ],
+  templateUrl: './login.html',
+  styleUrls: ['./login.css']   // ✅ FIXED
 })
 export class LoginComponent {
 
@@ -32,7 +38,7 @@ export class LoginComponent {
         this.tokenService.setToken(res.token);
         this.tokenService.setRole(res.role);
 
-        // ✅ ROLE BASED REDIRECT
+        // ROLE BASED REDIRECT
         if (res.role === 'ROLE_ADMIN') {
           this.router.navigate(['/admin']);
         } else {
@@ -44,4 +50,8 @@ export class LoginComponent {
       }
     });
   }
+  goToRegister() {
+    this.router.navigate(['/register']);
+  }
+  
 }
