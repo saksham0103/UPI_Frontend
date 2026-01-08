@@ -1,0 +1,18 @@
+<h5 class="mb-4">My Account</h5>
+
+<div *ngIf="!account" class="alert alert-warning">
+  No account created yet. Please contact admin.
+</div>
+
+<div *ngIf="account" class="card shadow-sm">
+  <div class="card-body">
+
+    <p><b>Account Number:</b> {{ account.accountNumber }}</p>
+    <p><b>Account Type:</b> {{ account.accountType }}</p>
+    <p class="text-success fw-bold">
+      Balance: ₹ {{ account.balance }}
+    </p>
+    <span class="badge bg-success">ACTIVE</span>
+
+  </div>
+</div>

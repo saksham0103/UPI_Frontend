@@ -1,0 +1,23 @@
+<h5>Transaction History</h5>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>From</th>
+      <th>To</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let t of transactions">
+      <td>{{ t.fromAccount }}</td>
+      <td>{{ t.toAccount }}</td>
+      <td>{{ t.amount }}</td>
+      <td>{{ t.status }}</td>
+      <td>{{ t.transactionTime | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>

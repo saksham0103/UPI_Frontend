@@ -1,0 +1,13 @@
+<h5 class="mb-4">Transfer Money</h5>
+
+<input class="form-control mb-2" placeholder="From Account" [(ngModel)]="from">
+<input class="form-control mb-2" placeholder="To Account" [(ngModel)]="to">
+<input class="form-control mb-2" type="number" placeholder="Amount" [(ngModel)]="amount">
+
+<button class="btn btn-warning mb-3" (click)="generateOtp()">
+  Generate OTP
+</button>
+
+<input class="form-control mb-3" placeholder="Enter OTP" [(ngModel)]="otp">
+
+<button class="btn btn-success" (click)="transfer()">Transfer</button>

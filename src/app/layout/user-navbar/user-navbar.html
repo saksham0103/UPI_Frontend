@@ -1,1 +1,13 @@
-<p>user-navbar works!</p>
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand">User Panel</span>
+  
+    <div>
+      <a class="btn btn-light btn-sm me-2" routerLink="/user/profile">Profile</a>
+      <a class="btn btn-light btn-sm me-2" routerLink="/user/account">Account</a>
+      <a class="btn btn-light btn-sm me-2" routerLink="/user/transfer">Transfer</a>
+      <a class="btn btn-light btn-sm me-3" routerLink="/user/transactions">History</a>
+  
+      <button class="btn btn-danger btn-sm" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+  

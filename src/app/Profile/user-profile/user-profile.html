@@ -1,0 +1,95 @@
+<div class="profile-wrapper">
+
+    <h4 class="mb-4">My Profile</h4>
+  
+    <div *ngIf="loading" class="text-muted">
+      Loading profile...
+    </div>
+  
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+  
+    <div *ngIf="success" class="alert alert-success">
+      {{ success }}
+    </div><div class="profile-wrapper">
+
+      <h4 class="mb-4">My Profile</h4>
+    
+      <div *ngIf="loading" class="text-muted">Loading profile...</div>
+    
+      <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+      <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+    
+      <form *ngIf="!loading">
+        <div class="mb-3">
+          <label>Name</label>
+          <input class="form-control" [(ngModel)]="profile.name" name="name">
+        </div>
+    
+        <div class="mb-3">
+          <label>Email</label>
+          <input class="form-control" [(ngModel)]="profile.email" name="email">
+        </div>
+    
+        <div class="mb-3">
+          <label>Phone</label>
+          <input class="form-control" [(ngModel)]="profile.phone" name="phone">
+        </div>
+    
+        <div class="mb-3">
+          <label>New Password</label>
+          <input type="password" class="form-control"
+                 [(ngModel)]="profile.password" name="password">
+        </div>
+    
+        <button type="button" class="btn btn-primary"
+                (click)="updateProfile()">
+          Update Profile
+        </button>
+      </form>
+    </div>
+    
+  
+    <form *ngIf="!loading">
+  
+      <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control"
+               [(ngModel)]="profile.name"
+               name="name">
+      </div>
+  
+      <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control"
+               [(ngModel)]="profile.email"
+               name="email">
+      </div>
+  
+      <div class="mb-3">
+        <label>Phone</label>
+        <input class="form-control"
+               [(ngModel)]="profile.phone"
+               name="phone">
+      </div>
+  
+      <div class="mb-3">
+        <label>New Password</label>
+        <input type="password"
+               class="form-control"
+               [(ngModel)]="profile.password"
+               name="password"
+               placeholder="Leave blank to keep unchanged">
+      </div>
+  
+      <button type="button"
+              class="btn btn-primary"
+              (click)="updateProfile()">
+        Update Profile
+      </button>
+  
+    </form>
+  
+  </div>
+  

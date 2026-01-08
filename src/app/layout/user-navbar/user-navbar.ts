@@ -1,11 +1,22 @@
 import { Component } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { TokenService } from '../../services/token';
 
 @Component({
   selector: 'app-user-navbar',
-  imports: [],
-  templateUrl: './user-navbar.html',
-  styleUrl: './user-navbar.css',
+  standalone: true,
+  imports:[RouterOutlet,RouterLink],
+  templateUrl: './user-navbar.html'
 })
-export class UserNavbar {
+export class UserNavbarComponent {
 
+  constructor(
+    private tokenService: TokenService,
+    private router: Router
+  ) {}
+
+  logout() {
+    this.tokenService.clear();
+    this.router.navigate(['/login']);
+  }
 }
